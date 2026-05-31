@@ -16,7 +16,25 @@ var attack_ready: bool = true
 var reload_timer: Timer
 var reloading: bool = false
 
+var vehicle_selected: Vehicle = Vehicle.Walker
+
+enum Vehicle{
+	Tank,
+	Walker,
+	#Hover
+}
+
+
 func _ready() -> void:
+	match vehicle_selected:
+			Vehicle.Tank:
+				tank_sprite.play("tank")
+				tank_sprite.stop()
+			
+			Vehicle.Walker:
+				tank_sprite.play("walker")
+				tank_sprite.stop()
+	
 	set_player_mode(is_local_player)
 
 	if is_local_player:
@@ -78,8 +96,15 @@ func _physics_process(_delta: float) -> void:
 	else:
 		tank_sprite.flip_h = false
 	
-	if velocity.x > 0:
-		tank_sprite.play("default")
+	if velocity.x != 0:
+		match vehicle_selected:
+			Vehicle.Tank:
+				tank_sprite.play("tank")
+			
+			Vehicle.Walker:
+				tank_sprite.play("walker")
+	else:
+		tank_sprite.stop()
 	
 	move_and_slide()
 	

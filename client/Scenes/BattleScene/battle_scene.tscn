@@ -10,40 +10,83 @@
 [ext_resource type="Texture2D" uid="uid://bws44egg132ea" path="res://sprites/3.png" id="6_gomgp"]
 [ext_resource type="Texture2D" uid="uid://cf1jd6d33t11t" path="res://sprites/tank.png" id="7_l5m2j"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_gomgp"]
-atlas = ExtResource("7_l5m2j")
-region = Rect2(0, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_52re7"]
-atlas = ExtResource("7_l5m2j")
-region = Rect2(64, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5ewv1"]
-atlas = ExtResource("7_l5m2j")
-region = Rect2(128, 0, 64, 64)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_r0dwk"]
 atlas = ExtResource("7_l5m2j")
 region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0i5j7"]
+atlas = ExtResource("7_l5m2j")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4jeya"]
+atlas = ExtResource("7_l5m2j")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujmno"]
+atlas = ExtResource("7_l5m2j")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0c8r6"]
+atlas = ExtResource("7_l5m2j")
+region = Rect2(256, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l5m2j"]
+atlas = ExtResource("7_l5m2j")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gomgp"]
+atlas = ExtResource("7_l5m2j")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52re7"]
+atlas = ExtResource("7_l5m2j")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ewv1"]
+atlas = ExtResource("7_l5m2j")
+region = Rect2(0, 64, 64, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_0i5j7"]
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_r0dwk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0i5j7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4jeya")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ujmno")
+}],
+"loop": true,
+"name": &"tank",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0c8r6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l5m2j")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_gomgp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0c8r6")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_52re7")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5ewv1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_r0dwk")
 }],
 "loop": true,
-"name": &"default",
-"speed": 9.0
+"name": &"walker",
+"speed": 8.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0e48y"]
@@ -118,7 +161,7 @@ position = Vector2(22, 0)
 
 [node name="tank_sprite" type="AnimatedSprite2D" parent="tank" unique_id=1932158176]
 sprite_frames = SubResource("SpriteFrames_0i5j7")
-frame_progress = 0.01563766
+animation = &"tank"
 
 [node name="tank_collision" type="CollisionShape2D" parent="tank" unique_id=780795311]
 shape = SubResource("RectangleShape2D_0e48y")
